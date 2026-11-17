@@ -1,0 +1,175 @@
+@use 'variables' as *;
+
+/* ============ 1. 盒模型统一 ============ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ============ 2. 元素级清零 ============ */
+* {
+  padding: 0;
+  margin: 0;
+}
+
+/* ============ 3. html / body 基线 ============ */
+html {
+  height: 100%;
+  line-height: $line-height-base;
+  -webkit-text-size-adjust: 100%; // 禁止 iOS 横屏自动放大
+  -webkit-tap-highlight-color: transparent; // 去掉移动端点击蓝框
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100%;
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  color: $color-text;
+  background-color: $color-bg;
+  -webkit-font-smoothing: antialiased; // 字体抗锯齿，Mac 上更细腻
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============ 4. 列表 / 链接 ============ */
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  background-color: transparent; // 去掉 IE 默认下划线色块
+}
+
+a:hover {
+  color: $color-primary; // 按需保留，或改成 opacity
+}
+
+/* ============ 5. 多媒体元素 ============ */
+img,
+video,
+canvas,
+svg,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  vertical-align: middle;
+  border: 0; // 去掉带链接图片的边框
+}
+
+/* ============ 6. 表单控件（最关键的一块） ============ */
+button,
+input,
+select,
+textarea {
+  font: inherit; // 继承 body 字体，避免 12px 系统字体
+  color: inherit;
+  -webkit-appearance: none;
+  appearance: none; // 清除系统默认外观
+  outline: none;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+button {
+  cursor: pointer;
+  user-select: none;
+}
+
+textarea {
+  overflow: auto;
+  resize: vertical; // 只允许垂直拖拽
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: $color-text-light;
+}
+
+/* 去掉 number 类型上下箭头 */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* 去掉 search 类型的清除按钮和默认样式 */
+input[type='search']::-webkit-search-decoration,
+input[type='search']::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+/* 去掉 iOS 上 input 内阴影 */
+input,
+textarea {
+  -webkit-appearance: none;
+  border-radius: 0;
+}
+
+/* ============ 7. 表格 ============ */
+table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: collapse;
+}
+
+/* ============ 8. 文本相关 ============ */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit; // 字号交给业务层定义
+  font-weight: 600;
+}
+
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+pre,
+code,
+kbd,
+samp {
+  font-family: $font-family-mono;
+  font-size: 100%;
+}
+
+/* ============ 9. 可访问性 & 杂项 ============ */
+
+/* 不用 outline:none 一刀切，改用 focus-visible 只在键盘操作时显示 */
+:focus-visible {
+  outline: 2px solid $color-primary;
+  outline-offset: 2px;
+}
+
+/* 清除浮动工具（老项目兼容可选） */
+.clearfix::after {
+  clear: both;
+  display: table;
+  content: '';
+}
+
+/* 保证 [hidden] 一定生效（防止被 display 类覆盖） */
+[hidden] {
+  display: none !important;
+}
+
+/* 禁用长按选中（按需开启） */
+// * { -webkit-user-select: none; user-select: none; }

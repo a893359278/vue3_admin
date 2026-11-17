@@ -1,23 +1,23 @@
 // eslint.config.js
-import js from "@eslint/js";
-import globals from "globals";
-import tseslint from "typescript-eslint";
-import pluginVue from "eslint-plugin-vue";
-import pluginPrettier from "eslint-plugin-prettier";
-import prettierConfig from "eslint-config-prettier";
-import { defineConfig } from "eslint/config";
+import js from '@eslint/js'
+import globals from 'globals'
+import tseslint from 'typescript-eslint'
+import pluginVue from 'eslint-plugin-vue'
+import pluginPrettier from 'eslint-plugin-prettier'
+import prettierConfig from 'eslint-config-prettier'
+import { defineConfig } from 'eslint/config'
 
 export default defineConfig([
   {
-    ignores: ["dist/**", "node_modules/**", "public/**", "auto-imports.d.ts", "components.d.ts"],
+    ignores: ['dist/**', 'node_modules/**', 'public/**', 'auto-imports.d.ts', 'components.d.ts'],
   },
 
   js.configs.recommended,
   ...tseslint.configs.recommended,
-  ...pluginVue.configs["flat/strongly-recommended"],
+  ...pluginVue.configs['flat/strongly-recommended'],
 
   {
-    files: ["**/*.{js,mjs,cjs,ts,mts,cts,vue}"],
+    files: ['**/*.{js,mjs,cjs,ts,mts,cts,vue}'],
     languageOptions: {
       globals: { ...globals.browser, ...globals.node },
     },
@@ -25,22 +25,22 @@ export default defineConfig([
 
   // Vue 单文件：TS 解析 + 启用 TS 插件（否则 .vue 里 TS 规则不生效）
   {
-    files: ["**/*.vue"],
+    files: ['**/*.vue'],
     languageOptions: {
       parserOptions: {
         parser: tseslint.parser,
-        extraFileExtensions: [".vue"],
-        sourceType: "module",
+        extraFileExtensions: ['.vue'],
+        sourceType: 'module',
       },
     },
     plugins: {
-      "@typescript-eslint": tseslint.plugin,
+      '@typescript-eslint': tseslint.plugin,
     },
     rules: {
-      "vue/multi-word-component-names": "off",
-      "@typescript-eslint/no-unused-vars": [
-        "warn",
-        { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
+      'vue/multi-word-component-names': 'off',
+      '@typescript-eslint/no-unused-vars': [
+        'warn',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
       ],
     },
   },
@@ -50,7 +50,7 @@ export default defineConfig([
   {
     plugins: { prettier: pluginPrettier },
     rules: {
-      "prettier/prettier": "warn",
+      'prettier/prettier': 'warn',
     },
   },
-]);
+])

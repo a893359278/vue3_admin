@@ -1,10 +1,18 @@
 import { createApp } from 'vue'
 import App from './App.vue'
+import ElementPlus from 'element-plus'
+import 'element-plus/dist/index.css'
+import zhCn from 'element-plus/es/locale/lang/zh-cn'
+import 'virtual:svg-icons-register'
 
-createApp(App).mount('#app')
+import '@/styles/index.scss'
 
-const fuc = () => {
-  console.log('hello world')
-}
+const app = createApp(App)
 
-fuc()
+app.use(ElementPlus)
+
+app.use(ElementPlus, {
+  locale: zhCn,
+})
+
+app.mount('#app')
