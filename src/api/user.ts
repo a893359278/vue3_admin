@@ -1,17 +1,42 @@
 import request from '@/utils/request'
+import type { Result } from '@/api/common'
+
+export interface LoginParams {
+  username: string
+  password: string
+}
 
 export interface UserInfo {
-  id: number
-  name: string
+  username: string
+  nickname: string
   role: string
 }
 
-export interface PageResult<T> {
-  total: number
-  list: T[]
+export interface LoginResult {
+  token: string
+  userInfo: UserInfo
 }
 
-export const getUserInfo = (id: number) => request.get<UserInfo>(`/api/user/info?id=${id}`)
+export interface MenuItem {
+  component?: string
+  title: string
+  icon?: string
+  path?: string
+  children?: MenuItem[]
+}
 
-export const getUserList = (page: number = 1, size: number = 10) =>
-  request.get<PageResult<UserInfo>>(`/api/user/list?page=${page}&size=${size}`)
+export type LoginResponse = Result<LoginResult>
+export type ProfileResponse = Result<UserInfo>
+export type PermissionResponse = Result<MenuItem[]>
+
+// 登录
+export const login = (params: LoginParams) => request.post<LoginResponse>('/api/auth/login', params)
+
+// 获取当前用户信息
+export const getProfile = () => request.get<ProfileResponse>('/api/auth/profile')
+
+// 退出登录
+export const logout = (token: string) => request.post('/api/auth/logout', { token })
+
+// 获取菜单
+export const menu = () => request.get<PermissionResponse>('/api/auth/menu')

@@ -1,4 +1,5 @@
-import axios, { type AxiosResponse, type InternalAxiosRequestConfig } from 'axios'
+import axios, { type AxiosRequestConfig, type AxiosResponse, type InternalAxiosRequestConfig } from 'axios'
+import { getToken, removeToken } from '@/utils/token'
 
 // 统一响应结构
 export interface ApiResponse<T = unknown> {
@@ -15,7 +16,7 @@ const request = axios.create({
 // ---------- 请求拦截器：自动携带 token ----------
 request.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
-    const token = localStorage.getItem('token')
+    const token = getToken()
     if (token) {
       config.headers.Authorization = `Bearer ${token}`
     }
@@ -48,10 +49,20 @@ request.interceptors.response.use(
 )
 
 function handleUnauthorized() {
-  localStorage.removeItem('token')
+  removeToken()
   // 按你的路由方案跳转，例如：
   // window.location.href = '/login'
   console.warn('登录已失效，请重新登录')
 }
 
-export default request
+// 响应拦截器已经把 AxiosResponse 解包成 body 返回，
+// 这里用一个类型包装，让 request.get<T>()/post<T>() 直接返回 Promise<T>
+// 而不是 axios 默认的 Promise<AxiosResponse<T>>
+const http = {
+  get: <T = unknown>(url: string, config?: AxiosRequestConfig) =>
+    request.get(url, config) as unknown as Promise<T>,
+  post: <T = unknown>(url: string, data?: unknown, config?: AxiosRequestConfig) =>
+    request.post(url, data, config) as unknown as Promise<T>,
+}
+
+export default http

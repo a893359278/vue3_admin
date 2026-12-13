@@ -2,7 +2,7 @@
 
 <template>
   <div>
-    <h1>Welcome to Your Vue.js App</h1>
+    <router-view />
   </div>
 </template>
 
